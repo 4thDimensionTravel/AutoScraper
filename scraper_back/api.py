@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import sqlite3
 import re
+import pandas as pd
+from main import skrejpuj
+from deal import pripremi_podatke, treniraj_model, predvidi, top_deals
 
 app = FastAPI()
 
@@ -23,33 +25,59 @@ def cena_u_broj(cena):
     return int(re.sub(r"[^\d]", "", prva_linija) or 0)
 
 
+def napravi_odgovor(oglas):
+    return {
+        "naslov": oglas["naslov"],
+        "cena": oglas["cena"].split("\n")[0],
+        "godiste": oglas["godiste"],
+        "kilometraza": oglas["kilometraza"],
+        "gorivo": oglas["gorivo"],
+        "snaga": oglas["snaga"],
+        "menjac": oglas["menjac"],
+        "broj_vrata": oglas["broj_vrata"],
+        "broj_sedista": oglas["broj_sedista"],
+        "link": oglas["link"],
+    }
+
+
 @app.post("/proceni")
 def proceni(podaci: dict):
     marka = podaci.get("marka", "")
     model = podaci.get("model", "")
+    gorivo = podaci.get("gorivo", "")
+    godiste = podaci.get("godiste")
+    kilometraza = podaci.get("kilometraza")
+    snaga = podaci.get("snaga")
+    obim = podaci.get("obim", "brzi")
 
-    conn = sqlite3.connect("automobili.db")
-    cursor = conn.cursor()
+    godina_od = godiste - 2 if godiste else ""
+    godina_do = godiste + 2 if godiste else ""
 
-    cursor.execute(
-        "SELECT naslov, cena, kilometraza, datum_proizvodnje, gorivo, snaga_ks, link FROM oglasi WHERE naslov LIKE ? AND naslov LIKE ?",
-        (f"%{marka}%", f"%{model}%"),
-    )
-    redovi = cursor.fetchall()
-    conn.close()
+    obim_mapa = {"brzi": 10, "obimni": 100}
+    max_strana = obim_mapa.get(obim, 10)
 
-    oglasi = []
-    for naslov, cena, kilometraza, godiste, gorivo, snaga, link in redovi:
-        oglasi.append({
-            "naslov": naslov,
-            "cena": cena.split("\n")[0],
-            "godiste": godiste,
-            "kilometraza": kilometraza,
-            "gorivo": gorivo,
-            "snaga": snaga,
-            "link": link,
-        })
+    oglasi = skrejpuj(marka, model, gorivo, godina_od, godina_do, kilometraza, snaga, max_strana=max_strana)
 
-    oglasi.sort(key=lambda x: cena_u_broj(x["cena"]))
+    if not oglasi:
+        return []
 
-    return oglasi[:5]
+    df = pd.DataFrame(oglasi)
+    df = pripremi_podatke(df)
+
+    if len(df) < 20:
+        rezultat = [napravi_odgovor(o) for o in oglasi]
+        rezultat.sort(key=lambda x: cena_u_broj(x["cena"]))
+        return rezultat[:5]
+
+    ml_model, features = treniraj_model(df)
+    df = predvidi(df, ml_model, features)
+    deals = top_deals(df, 5)
+
+    rezultat = []
+    for _, row in deals.iterrows():
+        oglas = napravi_odgovor(row)
+        oglas["procenjena_cena"] = int(round(row["procenjena_cena"]))
+        oglas["usteda"] = int(round(row["usteda"]))
+        rezultat.append(oglas)
+
+    return rezultat
