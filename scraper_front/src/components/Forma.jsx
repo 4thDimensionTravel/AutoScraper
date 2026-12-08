@@ -13,7 +13,7 @@ const modeli = {
   'Opel': ['Astra', 'Corsa', 'Insignia', 'Mokka'],
   'Renault': ['Clio', 'Megane', 'Captur', 'Kadjar'],
   'Škoda': ['Fabia', 'Octavia', 'Superb', 'Kodiaq'],
-  'Toyota': ['Yaris', 'Corolla', 'RAV4', 'Auris'],
+  'Toyota': ['Yaris', 'Corolla', 'RAV 4', 'Auris'],
 }
 
 const goriva = ['Benzin', 'Dizel', 'Benzin + Gas', 'Hibrid', 'Električni']
@@ -27,6 +27,7 @@ function Forma() {
   const [godiste, setGodiste] = useState('')
   const [kilometraza, setKilometraza] = useState('')
   const [snaga, setSnaga] = useState('')
+  const [obim, setObim] = useState('brzi')
 
   const posalji = async (event) => {
     event.preventDefault()
@@ -38,6 +39,7 @@ function Forma() {
       godiste: Number(godiste),
       kilometraza: Number(kilometraza),
       snaga: Number(snaga),
+      obim,
     }
 
     setLoading(true)
@@ -91,13 +93,21 @@ function Forma() {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm text-gray-600">Kilometraža (km)</label>
+        <label className="text-sm text-gray-600">Kilometraža do (km)</label>
         <input className="px-2.5 py-2 border border-gray-300 rounded-md text-base" type="number" min="0" value={kilometraza} onChange={(e) => setKilometraza(e.target.value)} placeholder="npr. 120000" />
       </div>
 
       <div className="flex flex-col gap-1">
         <label className="text-sm text-gray-600">Snaga (KS)</label>
         <input className="px-2.5 py-2 border border-gray-300 rounded-md text-base" type="number" min="50" max="500" value={snaga} onChange={(e) => setSnaga(e.target.value)} placeholder="npr. 150" />
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label className="text-sm text-gray-600">Obim pretrage</label>
+        <select className="px-2.5 py-2 border border-gray-300 rounded-md text-base" value={obim} onChange={(e) => setObim(e.target.value)}>
+          <option value="brzi">Brzi (do 10 strana)</option>
+          <option value="obimni">Obimni (sve strane)</option>
+        </select>
       </div>
 
       <button className="py-3 rounded-md bg-blue-600 text-white text-base cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed" type="submit" disabled={loading}>

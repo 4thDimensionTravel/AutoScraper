@@ -33,8 +33,13 @@ function Rezultati() {
           >
             <h3 className="font-medium text-gray-800">{auto.naslov}</h3>
             <p className="text-blue-600 font-semibold mt-1">{auto.cena}</p>
+            {auto.procenjena_cena !== undefined && (
+              <p className="text-sm text-green-600 mt-0.5">
+                Realna vrednost: ~{auto.procenjena_cena} € · Ušteda: {auto.usteda} €
+              </p>
+            )}
             <p className="text-sm text-gray-500 mt-1">
-              {auto.godiste} · {auto.kilometraza} · {auto.snaga}
+              {[auto.godiste, auto.kilometraza, auto.snaga, auto.menjac].filter(Boolean).join(' · ')}
             </p>
           </a>
         ))}
