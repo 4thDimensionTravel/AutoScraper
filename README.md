@@ -15,6 +15,17 @@ pip install -r requirements.txt
 python -m uvicorn api:app --port 8000
 ```
 
+## Popunjavanje baze (scraping)
+
+Pre pretrage baza mora da se popuni podacima. Scraper prima marku, model i godište kao argumente:
+
+```
+cd scraper_back
+python main.py BMW "Serija 3" 2012 2020
+```
+
+Ako se ne proslede argumenti, koristi se Audi A3 (2012-2020).
+
 ## Pokretanje frontend-a
 
 ```

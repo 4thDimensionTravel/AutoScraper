@@ -1,3 +1,4 @@
+import sys
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -19,13 +20,13 @@ driver.maximize_window()
 db = Baza()
 
 try:
-    marka = "Audi"
-    model = "A3"
-    godina_od = "2012"
-    godina_do = "2020"
+    marka = sys.argv[1] if len(sys.argv) > 1 else "Audi"
+    model = sys.argv[2] if len(sys.argv) > 2 else "A3"
+    godina_od = sys.argv[3] if len(sys.argv) > 3 else "2012"
+    godina_do = sys.argv[4] if len(sys.argv) > 4 else "2020"
 
     base_url = "https://www.polovniautomobili.com/auto-oglasi/pretraga"
-    params = f"?brand={marka.lower()}&model[]={model.lower()}&year_from={godina_od}&year_to={godina_do}&without_price=1&sort=renewDate_desc&showOldNew=all"
+    params = f"?brand={marka.lower()}&model[]={model.lower().replace(' ', '-')}&year_from={godina_od}&year_to={godina_do}&without_price=1&sort=renewDate_desc&showOldNew=all"
     full_url = base_url + params
 
     print(f"Direktno odlazim na: {full_url}")

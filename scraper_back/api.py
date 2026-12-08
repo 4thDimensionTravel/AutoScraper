@@ -13,6 +13,11 @@ app.add_middleware(
 )
 
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
 def cena_u_broj(cena):
     prva_linija = (cena or "").split("\n")[0]
     return int(re.sub(r"[^\d]", "", prva_linija) or 0)
