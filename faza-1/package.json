@@ -1,0 +1,11 @@
+{
+  "name": "autoscraper-faza-1",
+  "version": "1.0.0",
+  "description": "Faza 1 - HTML, CSS i JavaScript sa CRUD preko fetch",
+  "scripts": {
+    "start": "json-server db.json -p 3000"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "automobili": [
+    {
+      "marka": "Audi",
+      "model": "A4",
+      "cena": 15000,
+      "godiste": 2016,
+      "gorivo": "Hibrid",
+      "id": 1
+    },
+    {
+      "id": 2,
+      "marka": "BMW",
+      "model": "Serija 3",
+      "cena": 18000,
+      "godiste": 2019,
+      "gorivo": "Benzin"
+    },
+    {
+      "id": 3,
+      "marka": "Volkswagen",
+      "model": "Golf 7",
+      "cena": 12000,
+      "godiste": 2017,
+      "gorivo": "Dizel"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoScraper - Moji automobili</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="omotac">
+    <h1>Moji automobili</h1>
+
+    <form id="forma">
+      <input type="hidden" id="auto-id">
+
+      <input type="text" id="marka" placeholder="Marka" required>
+      <input type="text" id="model" placeholder="Model" required>
+      <input type="number" id="cena" placeholder="Cena (EUR)" min="0" required>
+      <input type="number" id="godiste" placeholder="Godište" min="1950" max="2026" required>
+
+      <select id="gorivo">
+        <option value="Benzin">Benzin</option>
+        <option value="Dizel">Dizel</option>
+        <option value="Benzin + Gas">Benzin + Gas</option>
+        <option value="Hibrid">Hibrid</option>
+        <option value="Električni">Električni</option>
+      </select>
+
+      <button type="submit" id="dugme">Sačuvaj</button>
+    </form>
+
+    <table id="tabela">
+      <thead>
+        <tr>
+          <th>Marka</th>
+          <th>Model</th>
+          <th>Cena</th>
+          <th>Godište</th>
+          <th>Gorivo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
