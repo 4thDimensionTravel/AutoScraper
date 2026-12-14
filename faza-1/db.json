@@ -1,12 +1,12 @@
 {
   "automobili": [
     {
+      "id": 1,
       "marka": "Audi",
       "model": "A4",
       "cena": 15000,
       "godiste": 2016,
-      "gorivo": "Hibrid",
-      "id": 1
+      "gorivo": "Hibrid"
     },
     {
       "id": 2,
@@ -22,7 +22,37 @@
       "model": "Golf 7",
       "cena": 12000,
       "godiste": 2017,
-      "gorivo": "Dizel"
+      "gorivo": "Hibrid"
+    },
+    {
+      "marka": "Mazda",
+      "model": "xc-30",
+      "cena": 1000,
+      "godiste": 2015,
+      "gorivo": "Benzin",
+      "id": 4
+    },
+    {
+      "marka": "Mazda",
+      "model": "xc 60",
+      "cena": 5000,
+      "godiste": 2009,
+      "gorivo": "Dizel",
+      "id": 5
+    }
+  ],
+  "korisnici": [
+    {
+      "id": 1,
+      "ime": "admin",
+      "lozinka": "admin123",
+      "uloga": "admin"
+    },
+    {
+      "id": 2,
+      "ime": "korisnik",
+      "lozinka": "korisnik123",
+      "uloga": "korisnik"
     }
   ]
 }

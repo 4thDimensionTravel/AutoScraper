@@ -21,6 +21,77 @@ h1 {
   margin-bottom: 20px;
 }
 
+.skriveno {
+  display: none;
+}
+
+/* prijava */
+.prijava {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+#forma-prijava {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#forma-prijava input {
+  flex: 1 1 150px;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+#forma-prijava button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 5px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.greska-tekst {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.napomena {
+  color: #888;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* status prijavljenog korisnika */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ecfdf5;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.status button {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 5px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* forma za unos */
 #forma {
   display: flex;
   flex-wrap: wrap;

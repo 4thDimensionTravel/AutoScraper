@@ -10,7 +10,22 @@
   <div class="omotac">
     <h1>Moji automobili</h1>
 
-    <form id="forma">
+    <div id="prijava" class="prijava">
+      <form id="forma-prijava">
+        <input type="text" id="ime" placeholder="Korisničko ime" required>
+        <input type="password" id="lozinka" placeholder="Lozinka" required>
+        <button type="submit">Prijavi se</button>
+      </form>
+      <p id="greska-prijava" class="greska-tekst"></p>
+      <p class="napomena">Prijava za probu: admin / admin123 ili korisnik / korisnik123</p>
+    </div>
+
+    <div id="status" class="status skriveno">
+      <span id="status-tekst"></span>
+      <button id="odjava">Odjava</button>
+    </div>
+
+    <form id="forma" class="skriveno">
       <input type="hidden" id="auto-id">
 
       <input type="text" id="marka" placeholder="Marka" required>

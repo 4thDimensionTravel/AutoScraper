@@ -1,11 +1,35 @@
-const API = 'http://localhost:3000/automobili';
+const API_AUTA = 'http://localhost:3000/automobili';
+const API_KORISNICI = 'http://localhost:3000/korisnici';
+
+const prijavaSekcija = document.getElementById('prijava');
+const formaPrijava = document.getElementById('forma-prijava');
+const greskaPrijava = document.getElementById('greska-prijava');
+const statusSekcija = document.getElementById('status');
+const statusTekst = document.getElementById('status-tekst');
+const dugmeOdjava = document.getElementById('odjava');
 
 const forma = document.getElementById('forma');
 const tbody = document.getElementById('tbody');
 const dugme = document.getElementById('dugme');
 
+let trenutniKorisnik = JSON.parse(localStorage.getItem('korisnik') || 'null');
+
+function prikaziStanje() {
+  if (trenutniKorisnik) {
+    prijavaSekcija.classList.add('skriveno');
+    statusSekcija.classList.remove('skriveno');
+    statusTekst.textContent = 'Prijavljen kao ' + trenutniKorisnik.ime + ' (' + trenutniKorisnik.uloga + ')';
+    forma.classList.remove('skriveno');
+  } else {
+    prijavaSekcija.classList.remove('skriveno');
+    statusSekcija.classList.add('skriveno');
+    forma.classList.add('skriveno');
+  }
+  ucitaj();
+}
+
 async function ucitaj() {
-  const odgovor = await fetch(API);
+  const odgovor = await fetch(API_AUTA);
   const automobili = await odgovor.json();
   prikazi(automobili);
 }
@@ -16,21 +40,53 @@ function prikazi(automobili) {
   for (const auto of automobili) {
     const red = document.createElement('tr');
 
+    let akcije = '';
+    if (trenutniKorisnik) {
+      akcije += `<button class="izmeni" data-id="${auto.id}">Izmeni</button>`;
+    }
+    if (trenutniKorisnik && trenutniKorisnik.uloga === 'admin') {
+      akcije += `<button class="obrisi" data-id="${auto.id}">Obriši</button>`;
+    }
+
     red.innerHTML = `
       <td>${auto.marka}</td>
       <td>${auto.model}</td>
       <td>${auto.cena} €</td>
       <td>${auto.godiste}</td>
       <td>${auto.gorivo}</td>
-      <td>
-        <button class="izmeni" data-id="${auto.id}">Izmeni</button>
-        <button class="obrisi" data-id="${auto.id}">Obriši</button>
-      </td>
+      <td>${akcije}</td>
     `;
 
     tbody.appendChild(red);
   }
 }
+
+formaPrijava.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const ime = document.getElementById('ime').value;
+  const lozinka = document.getElementById('lozinka').value;
+
+  const odgovor = await fetch(API_KORISNICI);
+  const korisnici = await odgovor.json();
+  const korisnik = korisnici.find((k) => k.ime === ime && k.lozinka === lozinka);
+
+  if (korisnik) {
+    trenutniKorisnik = korisnik;
+    localStorage.setItem('korisnik', JSON.stringify(korisnik));
+    greskaPrijava.textContent = '';
+    formaPrijava.reset();
+    prikaziStanje();
+  } else {
+    greskaPrijava.textContent = 'Pogrešno korisničko ime ili lozinka.';
+  }
+});
+
+dugmeOdjava.addEventListener('click', () => {
+  trenutniKorisnik = null;
+  localStorage.removeItem('korisnik');
+  prikaziStanje();
+});
 
 forma.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -46,13 +102,13 @@ forma.addEventListener('submit', async (e) => {
   };
 
   if (id) {
-    await fetch(`${API}/${id}`, {
+    await fetch(`${API_AUTA}/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(auto),
     });
   } else {
-    await fetch(API, {
+    await fetch(API_AUTA, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(auto),
@@ -70,12 +126,12 @@ tbody.addEventListener('click', async (e) => {
   if (!id) return;
 
   if (e.target.classList.contains('obrisi')) {
-    await fetch(`${API}/${id}`, { method: 'DELETE' });
+    await fetch(`${API_AUTA}/${id}`, { method: 'DELETE' });
     ucitaj();
   }
 
   if (e.target.classList.contains('izmeni')) {
-    const odgovor = await fetch(`${API}/${id}`);
+    const odgovor = await fetch(`${API_AUTA}/${id}`);
     const auto = await odgovor.json();
 
     document.getElementById('auto-id').value = auto.id;
@@ -88,4 +144,4 @@ tbody.addEventListener('click', async (e) => {
   }
 });
 
-ucitaj();
+prikaziStanje();
