@@ -21,7 +21,21 @@ def gorivo_slug(gorivo):
     return mapa.get(gorivo, "")
 
 
-def skrejpuj(marka, model, gorivo="", godina_od="", godina_do="", kilometraza="", snaga="", max_strana=2):
+def karoserija_slug(karoserija):
+    mapa = {
+        "Limuzina": "sedan",
+        "Hečbek": "hatchback",
+        "Karavan": "caravan",
+        "Kupe": "coupe",
+        "Kabriolet/Roadster": "cabrioletOrRoadster",
+        "Monovolumen (MiniVan)": "minivan",
+        "Džip/SUV": "suv",
+        "Pickup": "pickup",
+    }
+    return mapa.get(karoserija, "")
+
+
+def skrejpuj(marka, model, gorivo="", godina_od="", godina_do="", kilometraza="", snaga="", karoserija="", max_strana=2):
     chrome_options = Options()
     prefs = {"profile.managed_default_content_settings.images": 2}
     chrome_options.add_experimental_option("prefs", prefs)
@@ -36,6 +50,10 @@ def skrejpuj(marka, model, gorivo="", godina_od="", godina_do="", kilometraza=""
     slug = gorivo_slug(gorivo)
     if slug:
         params += f"&fuel[]={slug}"
+    if karoserija:
+        kslug = karoserija_slug(karoserija)
+        if kslug:
+            params += f"&chassis[]={kslug}"
     if godina_od:
         params += f"&yearFrom={godina_od}"
     if godina_do:
@@ -44,7 +62,7 @@ def skrejpuj(marka, model, gorivo="", godina_od="", godina_do="", kilometraza=""
         params += f"&mileageTo={kilometraza}"
     if snaga:
         params += f"&powerFrom={round(float(snaga) * 0.735)}"
-    params += "&showOldNew=all"
+    params += "&showOldNew=all&sort=basic"
 
     full_url = base_url + params
 

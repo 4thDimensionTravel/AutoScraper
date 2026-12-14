@@ -40,7 +40,8 @@ def pripremi_podatke(df):
     df['menjac_num'] = df['menjac'].apply(lambda x: 1 if x == 'Automatski' else 0)
 
     df['karoserija'] = df['karoserija'].fillna('Nepoznato').replace('', 'Nepoznato')
-    df = pd.get_dummies(df, columns=['karoserija'], prefix='kar')
+    dummies = pd.get_dummies(df['karoserija'], prefix='kar')
+    df = pd.concat([df, dummies], axis=1)
 
     df['is_quattro'] = df['naslov'].apply(lambda x: ima_oznaku(x, ['quattro', '4x4', '4wd']))
     df['is_s_line'] = df['naslov'].apply(lambda x: ima_oznaku(x, ['s-line', 's line', 'sline']))
