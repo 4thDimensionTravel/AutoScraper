@@ -12,12 +12,23 @@
 
     <div id="prijava" class="prijava">
       <form id="forma-prijava">
+        <h2>Prijava</h2>
         <input type="text" id="ime" placeholder="Korisničko ime" required>
         <input type="password" id="lozinka" placeholder="Lozinka" required>
         <button type="submit">Prijavi se</button>
       </form>
       <p id="greska-prijava" class="greska-tekst"></p>
       <p class="napomena">Prijava za probu: admin / admin123 ili korisnik / korisnik123</p>
+      <button type="button" id="link-registracija" class="link">Nemaš nalog? Registruj se</button>
+
+      <form id="forma-registracija" class="skriveno">
+        <h2>Registracija</h2>
+        <input type="text" id="ime-reg" placeholder="Korisničko ime" required>
+        <input type="password" id="lozinka-reg" placeholder="Lozinka" required>
+        <button type="submit">Registruj se</button>
+      </form>
+      <p id="greska-registracija" class="greska-tekst"></p>
+      <button type="button" id="link-prijava" class="link skriveno">Imaš nalog? Prijavi se</button>
     </div>
 
     <div id="status" class="status skriveno">

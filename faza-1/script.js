@@ -4,6 +4,10 @@ const API_KORISNICI = 'http://localhost:3000/korisnici';
 const prijavaSekcija = document.getElementById('prijava');
 const formaPrijava = document.getElementById('forma-prijava');
 const greskaPrijava = document.getElementById('greska-prijava');
+const formaRegistracija = document.getElementById('forma-registracija');
+const greskaRegistracija = document.getElementById('greska-registracija');
+const linkRegistracija = document.getElementById('link-registracija');
+const linkPrijava = document.getElementById('link-prijava');
 const statusSekcija = document.getElementById('status');
 const statusTekst = document.getElementById('status-tekst');
 const dugmeOdjava = document.getElementById('odjava');
@@ -13,6 +17,24 @@ const tbody = document.getElementById('tbody');
 const dugme = document.getElementById('dugme');
 
 let trenutniKorisnik = JSON.parse(localStorage.getItem('korisnik') || 'null');
+
+function prikaziPrijavu() {
+  formaPrijava.classList.remove('skriveno');
+  greskaPrijava.classList.remove('skriveno');
+  linkRegistracija.classList.remove('skriveno');
+  formaRegistracija.classList.add('skriveno');
+  greskaRegistracija.classList.add('skriveno');
+  linkPrijava.classList.add('skriveno');
+}
+
+function prikaziRegistraciju() {
+  formaPrijava.classList.add('skriveno');
+  greskaPrijava.classList.add('skriveno');
+  linkRegistracija.classList.add('skriveno');
+  formaRegistracija.classList.remove('skriveno');
+  greskaRegistracija.classList.remove('skriveno');
+  linkPrijava.classList.remove('skriveno');
+}
 
 function prikaziStanje() {
   if (trenutniKorisnik) {
@@ -24,6 +46,7 @@ function prikaziStanje() {
     prijavaSekcija.classList.remove('skriveno');
     statusSekcija.classList.add('skriveno');
     forma.classList.add('skriveno');
+    prikaziPrijavu();
   }
   ucitaj();
 }
@@ -81,6 +104,37 @@ formaPrijava.addEventListener('submit', async (e) => {
     greskaPrijava.textContent = 'Pogrešno korisničko ime ili lozinka.';
   }
 });
+
+formaRegistracija.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const ime = document.getElementById('ime-reg').value;
+  const lozinka = document.getElementById('lozinka-reg').value;
+
+  const odgovor = await fetch(API_KORISNICI);
+  const korisnici = await odgovor.json();
+
+  if (korisnici.some((k) => k.ime === ime)) {
+    greskaRegistracija.textContent = 'Korisničko ime već postoji.';
+    return;
+  }
+
+  const noviOdgovor = await fetch(API_KORISNICI, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ime, lozinka, uloga: 'korisnik' }),
+  });
+  const noviKorisnik = await noviOdgovor.json();
+
+  trenutniKorisnik = noviKorisnik;
+  localStorage.setItem('korisnik', JSON.stringify(noviKorisnik));
+  greskaRegistracija.textContent = '';
+  formaRegistracija.reset();
+  prikaziStanje();
+});
+
+linkRegistracija.addEventListener('click', prikaziRegistraciju);
+linkPrijava.addEventListener('click', prikaziPrijavu);
 
 dugmeOdjava.addEventListener('click', () => {
   trenutniKorisnik = null;

@@ -22,10 +22,10 @@ h1 {
 }
 
 .skriveno {
-  display: none;
+  display: none !important;
 }
 
-/* prijava */
+/* prijava i registracija */
 .prijava {
   background: #fff;
   padding: 15px;
@@ -33,13 +33,21 @@ h1 {
   margin-bottom: 20px;
 }
 
-#forma-prijava {
+#forma-prijava,
+#forma-registracija {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-#forma-prijava input {
+.prijava h2 {
+  flex: 1 1 100%;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+#forma-prijava input,
+#forma-registracija input {
   flex: 1 1 150px;
   padding: 8px 10px;
   border: 1px solid #ccc;
@@ -47,7 +55,8 @@ h1 {
   font-size: 14px;
 }
 
-#forma-prijava button {
+#forma-prijava button,
+#forma-registracija button {
   padding: 8px 20px;
   border: none;
   border-radius: 5px;
@@ -67,6 +76,17 @@ h1 {
   color: #888;
   font-size: 12px;
   margin-top: 8px;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 8px;
+  padding: 0;
+  text-decoration: underline;
 }
 
 /* status prijavljenog korisnika */

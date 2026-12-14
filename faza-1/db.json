@@ -39,6 +39,22 @@
       "godiste": 2009,
       "gorivo": "Dizel",
       "id": 5
+    },
+    {
+      "marka": "BMW",
+      "model": "320d",
+      "cena": 3000,
+      "godiste": 2003,
+      "gorivo": "Benzin",
+      "id": 6
+    },
+    {
+      "marka": "Lada",
+      "model": "Niva",
+      "cena": 1000,
+      "godiste": 2000,
+      "gorivo": "Dizel",
+      "id": 7
     }
   ],
   "korisnici": [
@@ -53,6 +69,24 @@
       "ime": "korisnik",
       "lozinka": "korisnik123",
       "uloga": "korisnik"
+    },
+    {
+      "ime": "Marko",
+      "lozinka": "marko123",
+      "uloga": "korisnik",
+      "id": 3
+    },
+    {
+      "ime": "Aleksa",
+      "lozinka": "aleksa123",
+      "uloga": "korisnik",
+      "id": 4
+    },
+    {
+      "ime": "Milica",
+      "lozinka": "Milica123",
+      "uloga": "korisnik",
+      "id": 5
     }
   ]
 }
